@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segudab — ¿Por qué elegirnos?</title>
+
+  <meta name="description" content="Por qué elegir Segudab: materiales seleccionados, fabricación nacional, stock y atención personalizada." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" href="logo.webp" type="image/webp" />
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    :root {
+      --color-bg-dark: #050505;
+      --color-bg-light: #f5f5f5;
+      --color-primary: #e00000;
+      --color-primary-dark: #b30000;
+      --color-accent: #f4c542;
+      --color-text: #111111;
+      --max-width: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; overflow-x:hidden; }
+
+    body{
+      font-family: system-ui, sans-serif;
+      background: var(--color-bg-light);
+    }
+
+    .top-bar{
+      background:#000;
+      color:#fff;
+      font-size:13px;
+      padding:6px 16px;
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      flex-wrap:wrap;
+      text-align:center;
+    }
+    .top-bar span{ white-space: nowrap; }
+
+    header{
+      background:#000;
+      color:#fff;
+      padding:12px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .nav-inner{
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      position:relative;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#fff;
+      text-decoration:none;
+      min-width:0;
+    }
+
+    .logo-img{
+      width:48px;
+      height:48px;
+      border-radius:6px;
+      background: url('logo.webp') center/cover no-repeat;
+      flex:0 0 auto;
+    }
+
+    .logo-text{
+      display:flex;
+      flex-direction:column;
+      font-size:13px;
+      text-transform:uppercase;
+      line-height:1.1;
+      min-width:0;
+    }
+
+    .logo-text strong{
+      font-size:20px;
+      letter-spacing:1px;
+    }
+    
+    .logo-text span{
+      opacity: .9;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 360px;
+    }
+    
+    nav{
+      display:flex;
+      gap:20px;
+      font-size:14px;
+      text-transform:uppercase;
+      align-items:center;
+    }
+
+    .nav-link{
+      color:#fff;
+      padding-bottom:3px;
+      border-bottom:2px solid transparent;
+      transition:.2s;
+      text-decoration:none;
+      position:relative;
+      display:inline-block;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-link:hover{
+      border-color: var(--color-primary);
+      color: var(--color-accent);
+    }
+
+    .nav-cta{
+      background: var(--color-primary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      border-bottom: none;
+    }
+
+    .nav-cta:hover{
+      background: var(--color-primary-dark);
+      color:#fff;
+    }
+
+    .nav-item{ position: relative; }
+    .nav-link .caret{ font-size:10px; margin-left:4px; }
+
+    .dropdown{
+      position:absolute;
+      top:100%;
+      left:0;
+      background:#000;
+      min-width:200px;
+      padding:10px 0;
+      box-shadow:0 8px 18px rgba(0,0,0,0.6);
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(8px);
+      transition: opacity .15s ease, transform .15s ease;
+      z-index:9999;
+      border-top:2px solid var(--color-accent);
+    }
+
+    .nav-item:hover .dropdown{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
+    }
+    .nav-item.open .dropdown{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
+    }
+
+    .dropdown a{
+      display:block;
+      padding:8px 18px;
+      font-size:13px;
+      color:#fff;
+      text-decoration:none;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .dropdown a:hover{
+      background:#111;
+      color: var(--color-accent);
+    }
+
+    .mobile-toggle{
+      display:none;
+      border:none;
+      background:transparent;
+      color:#fff;
+      cursor:pointer;
+      padding:6px;
+      border-radius:0;
+      box-shadow:none;
+      flex:0 0 auto;
+      margin-left:auto;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-toggle:active{ background:transparent; }
+    .mobile-toggle:focus{ outline:none; }
+    .mobile-toggle:focus-visible{
+      outline:2px solid rgba(244,197,66,.55);
+      outline-offset:4px;
+      border-radius:10px;
+    }
+
+    .hamb{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      width:28px;
+      align-items:flex-end;
+    }
+    .hamb span{
+      height:2px;
+      width:26px;
+      background:#fff;
+      border-radius:2px;
+      display:block;
+    }
+
+    .nav-overlay{
+      display:none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 9998;
+    }
+
+    .hero{
+      background: radial-gradient(circle at top left, #333 0, #000 45%, #111 100%);
+      color:#fff;
+      padding:60px 20px;
+    }
+
+    .hero-inner{
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .hero-title{
+      font-size:40px;
+      text-transform:uppercase;
+      font-weight:800;
+      margin:0 0 10px;
+    }
+
+    .hero-subtitle{
+      font-size:18px;
+      text-transform:uppercase;
+      color:#ddd;
+      margin-bottom:12px;
+    }
+
+    .hero-text{
+      color:#ddd;
+      max-width:520px;
+      margin-bottom:20px;
+      font-size:15px;
+      line-height:1.5;
+    }
+
+    .hero-list{
+      margin:0;
+      padding-left:18px;
+      font-size:14px;
+      color:#ddd;
+      line-height:1.6;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 24px;
+      border-radius:999px;
+      text-transform:uppercase;
+      font-weight:600;
+      cursor:pointer;
+      transition:.15s;
+      text-decoration:none;
+      font-size:14px;
+      border:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-primary{
+      background: var(--color-primary);
+      color:#fff;
+      box-shadow:0 6px 14px rgba(224,0,0,0.5);
+    }
+    .btn-primary:hover{ background: var(--color-primary-dark); }
+
+    .hero-buttons{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .notice-bar{
+      background: var(--color-primary);
+      color:#fff;
+      padding:10px;
+      text-align:center;
+      font-size:13px;
+      margin-bottom:20px;
+    }
+
+    .section{ padding:50px 20px; }
+    .section-inner{
+      max-width: var(--max-width);
+      margin:0 auto;
+      text-align:center;
+    }
+
+    .section-title{
+      font-size:26px;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    .section-subtitle{
+      font-size:14px;
+      color:#777;
+      margin-bottom:30px;
+    }
+
+    .why-layout{
+      max-width: var(--max-width);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap:28px;
+      align-items:flex-start;
+    }
+
+    .why-wrap{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      justify-content:center;
+      text-align:left;
+    }
+
+    .why-item{
+      background:#fff;
+      padding:18px 20px;
+      border-left:4px solid var(--color-primary);
+      border-radius:8px;
+      width:260px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .why-item strong{
+      display:block;
+      margin-bottom:4px;
+      font-size:15px;
+    }
+
+    .why-text-block{
+      background:#fff;
+      border-radius:12px;
+      padding:20px 22px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      text-align:left;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .why-text-block h3{
+      margin-top:0;
+      margin-bottom:8px;
+      font-size:18px;
+      text-transform:uppercase;
+    }
+
+    .why-text-block ul{
+      padding-left:18px;
+      margin:10px 0;
+    }
+
+    .why-text-block li{ margin-bottom:6px; }
+
+    .payment-box{
+      margin-top:18px;
+      background:#fdfdfd;
+      border-radius:12px;
+      padding:14px 16px;
+      box-shadow:0 3px 8px rgba(0,0,0,0.04);
+      font-size:13px;
+      color:#444;
+    }
+
+    .payment-title-pill{
+      display:inline-block;
+      background: var(--color-primary);
+      color:#fff;
+      border-radius:999px;
+      padding:3px 10px;
+      font-size:11px;
+      text-transform:uppercase;
+      font-weight:600;
+      margin-bottom:6px;
+    }
+
+    .payment-methods-list{
+      margin:6px 0 0;
+      padding-left:18px;
+      font-size:13px;
+      line-height:1.6;
+    }
+
+    .stats-strip{
+      background:#111;
+      color:#fff;
+      padding:30px 20px;
+    }
+
+    .stats-inner{
+      max-width: var(--max-width);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap:24px;
+      text-align:center;
+    }
+
+    .stat-item{
+      font-size:14px;
+      color:#ddd;
+      line-height:1.5;
+    }
+
+    .stat-item strong{
+      display:block;
+      font-size:22px;
+      margin-bottom:4px;
+      color: var(--color-accent);
+    }
+
+    .testimonials{
+      max-width: var(--max-width);
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:20px;
+      text-align:left;
+    }
+
+    .testimonial-card{
+      background:#fff;
+      border-radius:12px;
+      padding:16px 18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.06);
+      font-size:14px;
+      color:#444;
+      line-height:1.55;
+    }
+
+    .testimonial-name{
+      margin-top:10px;
+      font-weight:600;
+      font-size:13px;
+      color:#555;
+    }
+
+    footer{
+      background:#000;
+      color:#888;
+      padding:14px;
+      text-align:center;
+      font-size:13px;
+      margin-top:40px;
+    }
+
+ 
+  @media (max-width: 980px) {
+  header{ padding: 10px 14px; }
+
+  .top-bar{
+    gap: 8px 14px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .top-bar span{ white-space: normal; }
+
+  .logo-img{ width:40px; height:40px; }
+  .logo-text strong{ font-size:16px; }
+   .logo-text span{
+  display: none !important;
+} 
+
+  .nav-inner{ max-width:none; width:100%; }
+
+  .mobile-toggle{ display:inline-flex; align-items:center; justify-content:center; }
+
+  nav{
+    position: fixed;
+    top: 0;
+    right: -92vw;
+    width: min(90vw, 420px);
+    max-width: 420px;
+    height: 100vh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 14px 14px 22px;
+    border-left: 1px solid rgba(255,255,255,0.10);
+    box-shadow: none;
+    z-index: 9999;
+    transition: right .18s ease;
+    overflow-y: auto;
+
+
+    align-items: stretch;
+  }
+
+  header.nav-open .nav-overlay{ display:block; }
+  header.nav-open nav{ right: 0; }
+
+
+  nav a{
+    display: block !important;
+    width: 100% !important;
+    padding: 14px 12px !important;
+    margin: 0 !important;
+
+    border-bottom: 1px solid rgba(255,255,255,0.10) !important;
+    border-left: 3px solid transparent !important;
+    text-align: left !important;
+
+
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-radius: 0 !important;
+  }
+
+
+  .nav-link:hover{
+    border-color: transparent !important;
+    color: #fff !important;
+  }
+
+  .nav-cta{
+    margin-top: 12px;
+    width:100%;
+    text-align:center;
+    padding: 12px 16px !important;
+  }
+  .nav-link.nav-cta{
+    border-bottom: none !important;
+    border-left: none !important;
+  }
+
+  .nav-item{ width: 100%; }
+
+
+  .nav-item:hover .dropdown{
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+  }
+
+  .dropdown{
+    position: static !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: none;
+  }
+  .nav-item.open .dropdown{ display:block; }
+
+  .dropdown a{
+    padding: 12px 12px 12px 22px !important;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255,255,255,0.10) !important;
+    text-align:left !important;
+  }
+
+
+  .hero{ padding: 46px 14px 42px; }
+  .hero-inner { grid-template-columns: 1fr; gap: 18px; }
+  .hero-title{ font-size: 30px; line-height: 1.05; }
+  .hero-subtitle{ font-size: 14px; margin-bottom: 12px; }
+  .hero-text{ font-size: 14px; max-width: 100%; }
+  .hero-buttons{ flex-direction: column; align-items: stretch; }
+  .btn{ width: 100%; padding: 12px 16px; font-size: 14px; }
+
+  .why-layout { grid-template-columns: 1fr; }
+  .why-text-block { order: -1; }
+  .why-item { width: 100%; max-width: 520px; }
+  .section{ padding: 36px 14px; }
+  .section-title{ font-size: 22px; }
+  .section-subtitle{ margin-bottom: 18px; }
+}
+
+
+    @media (max-width: 520px){
+      .hero-title{ font-size:28px; }
+      .hero-text{ font-size:13px; }
+      .section-title{ font-size:20px; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/moderno.css" />
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <span>WhatsApp 11 3728-6846</span>
+    <span>Industria argentina • Venta mayorista y minorista</span>
+  </div>
+
+  <header id="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-img"></div>
+        <div class="logo-text">
+          <strong>SEGUDAB</strong>
+           <span>Equipamiento táctico y policial</span>
+        </div>
+      </a>
+
+      <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span class="hamb" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </button>
+
+      <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+      <nav id="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+
+        <div class="nav-item" id="nav-products">
+          <a href="productos.html" class="nav-link" id="products-link" aria-expanded="false" aria-controls="products-dropdown">
+            Productos <span class="caret">▼</span>
+          </a>
+
+          <div class="dropdown" id="products-dropdown">
+            <a href="productos.html?cat=calzado">Calzado</a>
+            <a href="productos.html?cat=correajes">Correajes</a>
+            <a href="productos.html?cat=accesorios">Accesorios</a>
+            <a href="productos.html?cat=indumentaria">Indumentaria</a>
+          </div>
+        </div>
+
+        <a href="porque-elegirnos.html" class="nav-link">¿Por qué elegirnos?</a>
+        <a href="contacto.html" class="nav-link nav-cta">Contactar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="por-que">
+    <div class="hero-inner">
+      <div>
+        <h1 class="hero-title">¿Por qué elegir Segudab?</h1>
+        <p class="hero-subtitle">Equipamiento pensado para el trabajo real</p>
+
+        <p class="hero-text">
+          En Segudab trabajamos hace años junto a personal de seguridad, fuerzas policiales y empresas privadas.
+          Cada producto se diseña y fabrica pensando en jornadas largas, climas adversos y uso intensivo.
+        </p>
+
+        <ul class="hero-list">
+          <li>Diseños probados en campo, no solo en catálogo.</li>
+          <li>Materiales seleccionados y fabricación nacional.</li>
+          <li>Atención personalizada por WhatsApp y en local.</li>
+        </ul>
+
+        <div class="hero-buttons">
+          <a href="productos.html" class="btn btn-primary">Ver catálogo completo</a>
+          <a href="https://wa.me/5491137286846?text=Hola%20Segudab,%20quisiera%20consultar%20por%20compras%20mayoristas"
+             class="btn btn-primary" target="_blank" rel="noopener">
+            Consulta mayorista
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice-bar">
+    Insignias policiales se venden únicamente a personal de fuerzas con identificación.
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Calidad real, no solo apariencia</h2>
+      <p class="section-subtitle">
+        Te acompañamos desde la elección del producto hasta el uso diario, con stock, asesoramiento y soporte.
+      </p>
+    </div>
+
+    <div class="why-layout">
+      <div class="why-wrap">
+        <div class="why-item">
+          <strong>🔧 Materiales seleccionados</strong>
+          Borceguíes, cinturones y uniformes con telas resistentes, suelas antideslizantes y costuras reforzadas
+          pensadas para uso intensivo.
+        </div>
+
+        <div class="why-item">
+          <strong>🛠️ Fabricación nacional</strong>
+          Proceso de producción local que permite controlar la calidad y adaptar modelos según las necesidades
+          de cada fuerza o empresa.
+        </div>
+
+        <div class="why-item">
+          <strong>📦 Stock permanente</strong>
+          Priorizamos stock en productos clave para que no tengas que esperar semanas para equipar a tu equipo.
+        </div>
+
+        <div class="why-item">
+          <strong>💬 Atención personalizada</strong>
+          Te asesoramos por WhatsApp o teléfono para elegir talles, modelos y combinaciones según tu servicio.
+        </div>
+
+        <div class="why-item">
+          <strong>💼 Precios mayoristas</strong>
+          Condiciones especiales para fuerzas, empresas de seguridad y compras en volumen.
+        </div>
+
+        <div class="why-item">
+          <strong>🔒 Trayectoria en el rubro</strong>
+          Años de trabajo en equipamiento policial y táctico, con clientes que vuelven porque el producto responde.
+        </div>
+      </div>
+
+      <div class="why-text-block">
+        <h3>Cómo trabajamos</h3>
+        <p>Nuestro objetivo es que cada compra sea una inversión, no un gasto. Por eso:</p>
+        <ul>
+          <li>Probamos modelos con usuarios reales para ajustar calces y refuerzos.</li>
+          <li>Escuchamos las devoluciones de quienes están en la calle todos los días.</li>
+          <li>Revisamos costuras, materiales y terminaciones antes de entregar los pedidos.</li>
+        </ul>
+        <p>
+          Si necesitás equipar a una fuerza, empresa o equipo completo, podemos armarte un
+          presupuesto a medida con diferentes opciones de producto y rangos de precio.
+        </p>
+        <p>
+          Para consultas puntuales sobre borceguíes, cinturones completos, pecheras, credenciales
+          y uniformes, podés escribirnos directamente por WhatsApp o completar el formulario de contacto.
+        </p>
+
+        <div class="payment-box">
+          <div class="payment-title-pill">Medios de pago</div>
+          <p style="margin:4px 0 6px;">Trabajamos con todos los medios de pago principales:</p>
+          <ul class="payment-methods-list">
+            <li>Efectivo en el local</li>
+            <li>Tarjeta de crédito y débito</li>
+            <li>Mercado Pago (link de pago / QR)</li>
+            <li>Transferencia bancaria</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item"><strong>+10</strong>Años dedicados al rubro de equipamiento policial y táctico.</div>
+      <div class="stat-item"><strong>+1000</strong>Equipos calzados y uniformados con nuestros productos.</div>
+      <div class="stat-item"><strong>365</strong>Días al año disponibles para consultas por WhatsApp.</div>
+      <div class="stat-item"><strong>1</strong>Equipo que te acompaña antes y después de la compra.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+      <p class="section-subtitle">
+        Comentarios de fuerzas y empresas que ya trabajan con nuestro equipamiento.
+      </p>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial-card">
+        “Los borceguíes resultaron muy cómodos para turnos largos. El calzado respondió bien al uso diario.”
+        <div class="testimonial-name">Supervisor de empresa de seguridad privada</div>
+      </div>
+
+      <div class="testimonial-card">
+        “Necesitábamos cinturones completos y credenciales para un equipo grande. Nos asesoraron en todo el proceso.”
+        <div class="testimonial-name">Responsable de compras — fuerza policial</div>
+      </div>
+
+      <div class="testimonial-card">
+        “Valoro que haya stock y buena atención por WhatsApp, hace más simple organizar los pedidos.”
+        <div class="testimonial-name">Encargado de logística</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span data-anio>2025</span> Segudab — Todos los derechos reservados.
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header');
+    const toggle = document.getElementById('mobile-toggle');
+    const nav = document.getElementById('main-nav');
+    const overlay = document.getElementById('nav-overlay');
+
+    const productsItem = document.getElementById('nav-products');
+    const productsLink = document.getElementById('products-link');
+
+    function isMobile() {
+      return window.matchMedia('(max-width: 980px)').matches;
+    }
+
+    function setProductsExpanded(expanded) {
+      productsItem.classList.toggle('open', expanded);
+      productsLink.setAttribute('aria-expanded', String(expanded));
+    }
+
+    function openMenu() {
+      header.classList.add('nav-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeMenu() {
+      header.classList.remove('nav-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      overlay.setAttribute('aria-hidden', 'true');
+      setProductsExpanded(false);
+    }
+
+    toggle.addEventListener('click', () => {
+      header.classList.contains('nav-open') ? closeMenu() : openMenu();
+    });
+
+    overlay.addEventListener('click', closeMenu);
+
+    productsLink.addEventListener('click', (e) => {
+      if (!isMobile()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      setProductsExpanded(!productsItem.classList.contains('open'));
+    });
+
+    nav.addEventListener('click', (e) => {
+      const link = e.target.closest('a');
+      if (!link || !isMobile()) return;
+
+      if (link === productsLink) return;
+
+      closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (!isMobile()) closeMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!isMobile()) return;
+      if (!productsItem.classList.contains('open')) return;
+      if (productsItem.contains(e.target)) return;
+      setProductsExpanded(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('nav-open')) {
+        closeMenu();
+      }
+    });
+  </script>
+
+  <script src="js/mejoras.js"></script>
+</body>
+</html>
