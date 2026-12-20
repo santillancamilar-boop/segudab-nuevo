@@ -5,1069 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Segudab — Catálogo de productos</title>
 
-  <meta name="description" content="Catálogo Segudab: borcegos, zapatos, botines, correajes, accesorios e indumentaria. Armá tu pedido y envialo por WhatsApp." />
-  <meta name="theme-color" content="#0a0a0a" />
-  <link rel="icon" href="logo.webp" type="image/webp" />
-  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <style>
-    :root {
-      --color-bg-dark: #050505;
-      --color-bg-light: #f5f5f5;
-      --color-primary: #e00000;
-      --color-primary-dark: #b30000;
-      --color-accent: #f4c542;
-      --color-text: #111111;
-      --max-width: 1200px;
-    }
-
-    * { box-sizing: border-box; }
-    html, body { margin:0; width:100%; overflow-x:hidden; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, sans-serif;
-      background: var(--color-bg-light);
-    }
-
-
-    .top-bar {
-      background: #000;
-      color: #fff;
-      font-size: 13px;
-      padding: 6px 16px;
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      text-align: center;
-    }
-    .top-bar span{ white-space: nowrap; }
-
-    
-    header {
-      background: #000;
-      color: #fff;
-      padding: 12px 30px;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-    }
-
-    .nav-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      position: relative;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #fff;
-      text-decoration: none;
-      min-width: 0;
-    }
-
-    .logo-img {
-      width: 48px;
-      height: 48px;
-      border-radius: 6px;
-      background: url('logo.webp') center/cover no-repeat;
-      flex: 0 0 auto;
-    }
-
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-      font-size: 13px;
-      text-transform: uppercase;
-      line-height: 1.1;
-      min-width: 0;
-    }
-
-    .logo-text strong {
-      font-size: 20px;
-      letter-spacing: 1px;
-    }
-
-    .logo-text span{
-      opacity: .9;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 360px;
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      font-size: 14px;
-      text-transform: uppercase;
-      align-items: center;
-    }
-
-    .nav-link{
-      color: #fff;
-      padding-bottom: 3px;
-      border-bottom: 2px solid transparent;
-      transition: .2s;
-      text-decoration: none;
-      position: relative;
-      display: inline-block;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .nav-link:hover {
-      border-color: var(--color-primary);
-      color: var(--color-accent);
-    }
-
-    .nav-cta {
-      background: var(--color-primary);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      border-bottom: none;
-    }
-    .nav-cta:hover { background: var(--color-primary-dark); color:#fff; }
-
-
-    .nav-item { position: relative; }
-    .nav-link .caret { font-size: 10px; margin-left: 4px; }
-
-    .dropdown {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      background: #000;
-      min-width: 200px;
-      padding: 10px 0;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.6);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity .15s ease, transform .15s ease;
-      z-index: 9999;
-      border-top: 2px solid var(--color-accent);
-    }
-
-    .nav-item:hover .dropdown {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .dropdown a {
-      display: block;
-      padding: 8px 18px;
-      font-size: 13px;
-      color: #fff;
-      text-decoration: none;
-      border-bottom: none;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .dropdown a:hover {
-      background: #111;
-      color: var(--color-accent);
-    }
-
-    .mobile-toggle{
-      display:none;
-      border:none;
-      background:rgba(255,255,255,0.06);
-      color:#fff;
-      font-size:22px;
-      cursor:pointer;
-      padding:10px 12px;
-      border-radius:12px;
-      flex: 0 0 auto;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .mobile-toggle:active{ background: rgba(255,255,255,0.12); }
-
-    .nav-overlay{
-      display:none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 9998;
-    }
-
-    
-    .hero {
-      background: radial-gradient(circle at top left, #333 0, #000 45%, #111 100%);
-      color: #fff;
-      padding: 60px 20px;
-    }
-
-    .hero-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .hero-title {
-      font-size: 40px;
-      text-transform: uppercase;
-      font-weight: 800;
-    }
-
-    .hero-subtitle {
-      font-size: 18px;
-      text-transform: uppercase;
-      color: #ddd;
-      margin-bottom: 12px;
-    }
-
-    .hero-text {
-      color: #ddd;
-      max-width: 480px;
-      margin-bottom: 20px;
-      font-size: 15px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      padding: 12px 24px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      font-weight: 600;
-      cursor: pointer;
-      transition: .15s;
-      text-decoration: none;
-      border: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn-primary {
-      background: var(--color-primary);
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(224,0,0,0.5);
-    }
-
-    .btn-primary:hover { background: var(--color-primary-dark); }
-    .hero-buttons { margin-top: 12px; }
-
-   
-    .notice-bar {
-      background: var(--color-primary);
-      color: #fff;
-      padding: 10px;
-      text-align: center;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
-
-
-    .section { padding: 50px 20px; }
-
-    .section-inner {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      text-align: left;
-    }
-
-    .section-title {
-      font-size: 26px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .section-subtitle {
-      font-size: 14px;
-      color: #777;
-      margin-bottom: 10px;
-    }
-
-
-    .catalog-layout {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 1.3fr);
-      gap: 24px;
-      align-items: flex-start;
-      padding: 0 10px;
-      justify-content: center;
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .product-card {
-      background: #fff;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-    }
-
-    .product-image {
-      height: 170px;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .product-image.product-image-contain {
-      background-size: contain;
-      background-position: top center;
-      background-repeat: no-repeat;
-      background-color: #fff;
-    }
-
-    .product-body { padding: 14px 16px 16px; text-align: left; }
-    .product-name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
-    .product-desc { font-size: 13px; color: #555; margin-bottom: 8px; }
-
-    .product-tag {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      background: #eee;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .product-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-    }
-
-    .product-price { font-weight: 700; font-size: 15px; color: var(--color-primary); }
-
-    .btn-small {
-      padding: 8px 14px;
-      font-size: 12px;
-      border-radius: 999px;
-      border: none;
-      background: var(--color-primary);
-      color: #fff;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .btn-small:hover { background: var(--color-primary-dark); }
-
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    .filters {
-      background: #fff;
-      padding: 16px 18px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-      text-align: left;
-      width: 100%;
-    }
-
-    .filters h3 {
-      margin: 0 0 10px;
-      font-size: 16px;
-      text-transform: uppercase;
-    }
-
-    .filter-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .filter-btn {
-      border-radius: 999px;
-      border: 1px solid #ccc;
-      background: #f7f7f7;
-      padding: 6px 12px;
-      font-size: 12px;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .filter-btn:hover { background: #eee; }
-
-    .filter-btn.active {
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-      color: #fff;
-    }
-
-    .filters-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 8px;
-    }
-
-    .filters-row label { font-size: 12px; color: #555; }
-
-    .filters select,
-    .filters input[type="text"] {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 14px;
-      width: 100%;
-      max-width: 220px;
-    }
-
-  
-    .cart-panel {
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px 18px 18px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-      position: sticky;
-      top: 90px;
-      font-size: 14px;
-      max-width: 360px;
-      width: 100%;
-      justify-self: center;
-      text-align: left;
-      align-self: flex-start;
-    }
-
-    .cart-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
-
-    .cart-items {
-      max-height: 220px;
-      overflow-y: auto;
-      margin-bottom: 10px;
-      border-top: 1px solid #eee;
-      border-bottom: 1px solid #eee;
-      padding: 8px 0;
-      font-size: 13px;
-    }
-
-    .cart-item { margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #eee; }
-    .cart-item:last-child { border-bottom: none; }
-
-    .cart-item-main {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 4px;
-    }
-
-    .cart-item-name { font-weight: 600; }
-
-    .cart-item-subtotal { font-weight: 600; color: var(--color-primary); }
-
-    .cart-item-meta { font-size: 12px; color: #555; margin-bottom: 4px; }
-
-    .cart-item-actions { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-
-    .qty-btn, .remove-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 2px 7px;
-      cursor: pointer;
-      font-size: 12px;
-      background: #eee;
-    }
-
-    .qty-btn:hover { background: #ddd; }
-
-    .remove-btn {
-      background: #f8d7da;
-      color: #900;
-      margin-left: auto;
-    }
-
-    .remove-btn:hover { background: #f1b0b7; }
-
-    .cart-item-qty { min-width: 18px; text-align: center; font-weight: 600; }
-
-    .cart-empty { color: #777; font-size: 13px; text-align: center; padding: 10px 0; }
-
-    .cart-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 700;
-      margin-bottom: 10px;
-      margin-top: 4px;
-    }
-
-    .cart-note { font-size: 11px; color: #777; margin-bottom: 8px; }
-
-    .payment-methods { font-size: 11px; color: #555; margin-bottom: 10px; }
-    .payment-methods strong { font-size: 12px; display: block; margin-bottom: 4px; }
-    .payment-methods ul { margin: 0; padding-left: 18px; }
-    .payment-methods li { margin-bottom: 2px; }
-
-    .checkout-inputs {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .checkout-inputs input {
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 13px;
-      width: 100%;
-    }
-
-    .btn-cart {
-      width: 100%;
-      text-align: center;
-      padding: 10px 14px;
-      border-radius: 999px;
-      border: none;
-      background: var(--color-primary);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .btn-cart:hover { background: var(--color-primary-dark); }
-
-    .btn-mp { background: #009ee3; margin-top: 6px; }
-    .btn-mp:hover { background: #007bb8; }
-
-
-    .product-detail-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 20px;
-    }
-
-    .product-detail {
-      background: #fff;
-      border-radius: 18px;
-      max-width: 880px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
-      gap: 24px;
-      padding: 22px 24px 24px;
-      position: relative;
-    }
-
-    .detail-image {
-      border-radius: 14px;
-      background-size: cover;
-      background-position: center;
-      min-height: 260px;
-      cursor: zoom-in;
-      position: relative;
-    }
-
-    .detail-image.detail-image-contain {
-      background-size: contain;
-      background-position: top center;
-      background-repeat: no-repeat;
-      background-color: #fff;
-    }
-
-    .gallery-arrow{
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: rgba(0,0,0,0.35);
-      color:#fff;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      z-index: 2;
-    }
-    .gallery-arrow-left{ left: 10px; }
-    .gallery-arrow-right{ right: 10px; }
-    .gallery-arrow:hover{ background: rgba(0,0,0,0.55); }
-
-    .detail-info { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
-
-    .detail-tag {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #eee;
-      align-self: flex-start;
-    }
-
-    .detail-name { font-size: 20px; margin: 0; }
-    .detail-article { margin: 0; font-size: 12px; color: #777; }
-    .detail-desc { margin: 4px 0 0; color: #555; font-size: 14px; }
-    .detail-stock { font-size: 13px; color: #008000; }
-
-    .detail-price-row { margin-top: 8px; margin-bottom: 6px; }
-    .detail-price { font-size: 20px; font-weight: 700; color: var(--color-primary); }
-
-    .detail-form { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0 4px; }
-    .detail-form label { font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
-
-    .detail-form select,
-    .detail-form input[type="number"] {
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 13px;
-      min-width: 160px;
-    }
-
-    .detail-actions { margin-top: 4px; }
-
-    .detail-add-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 10px 20px;
-      background: var(--color-primary);
-      color: #fff;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-
-    .detail-add-btn:hover { background: var(--color-primary-dark); }
-
-    .detail-close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      border: none;
-      background: transparent;
-      font-size: 20px;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .detail-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: rgba(0,0,0,0.4);
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      z-index: 3;
-    }
-
-    .detail-arrow-left { left: -18px; }
-    .detail-arrow-right { right: -18px; }
-    .detail-arrow:hover { background: rgba(0,0,0,0.6); }
-
-    .image-zoom-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 10000;
-      padding: 20px;
-      cursor: zoom-out;
-    }
-
-    .image-zoom-overlay img {
-      max-width: 95vw;
-      max-height: 95vh;
-      object-fit: contain;
-      display: block;
-    }
-
-    footer {
-      padding: 22px 20px;
-      text-align: center;
-      font-size: 13px;
-      color: #666;
-    }
-
-.product-card{
-  transition: box-shadow .18s ease, transform .18s ease;
-}
-
-
-@media (hover: hover){
-  .product-card:hover{
-    box-shadow:
-      0 0 0 2px rgba(224,0,0,.9),
-      0 8px 22px rgba(0,0,0,.18);
-    transform: translateY(-2px);
-  }
-}
-
-
-.product-card.is-selected{
-  box-shadow:
-    0 0 0 2px rgba(224,0,0,.9),
-    0 8px 22px rgba(0,0,0,.18);
-}
-
-
-@media (max-width: 980px){
-
-
-  header{ padding: 10px 14px; }
-
-
-.top-bar{
-    gap: 8px 14px;
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-  .top-bar span{ white-space: nowrap !important; }
-
-
-  .logo-img{ width: 40px; height: 40px; }
-  .logo-text strong{ font-size: 16px; }
- .logo-text span{
-  display: none !important;
-}
-
-
-  .mobile-toggle{
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: center !important;
-  align-items: center !important;
-
-  width: 40px !important;
-  height: 40px !important;
-
-  padding: 0 !important;
-  margin: 0 !important;
-
-  background: transparent !important;
-  border: none !important;
-}
-
-.mobile-toggle .bar{
-  width: 22px !important;
-  height: 2px !important;
-  margin: 2px 0 !important;
-
-  background: #fff !important;
-  border-radius: 2px !important;
-}
-
-
-  .mobile-toggle svg{ display: none !important; }
-
-
-nav{
-  position: fixed;
-  top: 0;
-  right: 0;                
-  width: 92vw;
-  max-width: 420px;
-  height: 100vh;
-  background: #000;
-
-  display: flex;
-  flex-direction: column;
-  padding: 14px 0 22px;
-
-  border-left: 1px solid rgba(255,255,255,0.10);
-  z-index: 9999;
-
-  transform: translateX(100%);
-  transition: transform .18s ease;
-  overflow-y: auto;
-  will-change: transform;
-}
-
-header.nav-open nav{
-  transform: translateX(0);
-}
-
-  header.nav-open .nav-overlay{ display: block; }
-
-
-  nav ul, nav li{
-    list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-
-  nav, nav *{ text-align: left !important; }
-
-  
-  nav a{
-    display:flex !important;
-    align-items:center !important;
-    justify-content: space-between !important;
-
-    width:100% !important;
-    margin:0 !important;
-    padding: 14px 14px !important;
-
-    color:#fff !important;
-    background: transparent !important;
-    text-decoration: none !important;
-
-    border: 0 !important;
-    border-bottom: 1px solid rgba(255,255,255,0.12) !important;
-
-    box-shadow: none !important;
-    outline: none !important;
-
-    font-size: 14px !important;
-    font-weight: 500 !important;
-    letter-spacing: .3px;
-  }
-
-  nav a:hover,
-  nav a:active,
-  nav a:focus,
-  nav a:focus-visible{
-    background: transparent !important;
-    color:#fff !important;
-    border: 0 !important;
-    border-bottom: 1px solid rgba(255,255,255,0.12) !important;
-    box-shadow: none !important;
-  }
-
-  
-  nav a::before,
-  nav a::after{
-    content: none !important;
-    display: none !important;
-  }
-
- .nav-item.has-dropdown > a{
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-
-  width: 100% !important;
-  padding: 14px 14px !important;
-
-  border-bottom: 1px solid rgba(255,255,255,0.12) !important;
-}
-
-
- .dropdown{
-  position: static !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: none !important;
-  background: transparent !important;
-}
-
-
-.nav-item.open .dropdown{
-  display: block !important;
-}
-
-
-.dropdown a{
-  display: block !important;
-  width: 100% !important;
-
-  padding: 14px 14px !important;  
-  margin: 0 !important;
-
-  font-size: 14px !important;
-  font-weight: 500 !important;
-
-  color: #fff !important;
-  background: transparent !important;
-
-  border-bottom: 1px solid rgba(255,255,255,0.12) !important;
-}
-
-  .nav-cta{
-    margin-top: 16px;
-    padding: 14px 16px !important;
-    border-bottom: none !important;
-  }
-
-
-  .hero{ padding: 46px 14px 42px; }
-  .hero-inner{ grid-template-columns: 1fr; gap: 16px; }
-  .hero-title{ font-size: 30px; line-height: 1.05; }
-  .hero-subtitle{ font-size: 14px; margin-bottom: 12px; }
-  .hero-text{ font-size: 14px; max-width: 100%; }
-  .btn{ width: 100%; justify-content: center; }
-
-
-  .section{ padding: 36px 14px; }
-  .section-title{ font-size: 22px; }
-  .section-subtitle{ margin-bottom: 12px; }
-
-
-
-.catalog-layout{
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-  padding: 0 !important;
-}
-
-.sidebar{
-  display: contents !important;
-}
-
-
-.filters{
-  order: 1 !important;
-  width: 100% !important;
-  max-width: 520px !important;
-  margin: 0 auto !important;
-}
-
-.product-grid{
-  order: 2 !important;
-  width: 100% !important;
-}
-
-.cart-panel{
-  order: 3 !important;
-  position: static !important;
-  width: 100% !important;
-  max-width: 520px !important;
-  margin: 0 auto !important;
-  top: auto !important;
-}
-
-  .product-detail{ grid-template-columns: 1fr; }
-  .detail-image{ min-height: 200px; }
-  .detail-arrow-left{ left: 4px; }
-  .detail-arrow-right{ right: 4px; }
-
-
-#main-nav,
-#main-nav .nav-item,
-#main-nav .nav-item > a,
-#main-nav .dropdown,
-#main-nav .dropdown a{
-  width: 100% !important;
-  text-align: left !important;
-}
-
-#main-nav .nav-item > a,
-#main-nav .dropdown a{
-  justify-content: space-between !important;
-  align-items: center !important;
-}
-
-#main-nav .nav-item.has-dropdown{
-  display: block !important;
-}
-
-#main-nav .nav-cta{
-  background: var(--color-primary) !important;
-  color: #fff !important;
-  border-radius: 0 !important;
-  margin: 0 !important;
-  justify-content: flex-start !important;
-  font-weight: 700 !important;
-  border-bottom: none !important;
-}
-
-#main-nav .nav-cta:hover,
-#main-nav .nav-cta:active{
-  background: var(--color-primary-dark) !important;
-  color: #fff !important;
-  
-   }
-}
-
-
-@media (max-width: 520px){
-
-  .logo-text span{
-    display: none;
-  }
-
-  .hero-title{
-    font-size: 28px;
-  }
-
-  .hero-text{
-    font-size: 13px;
-  }
-
-  .section-title{
-    font-size: 20px;
-  }
-}
-:root{
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-.detail-price-row{
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.detail-related-actions{
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.detail-related-actions button{
-  padding: 6px 12px;
-  font-size: 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(0,0,0,0.2);
-  background: #fff;
-  cursor: pointer;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.detail-related-actions button:hover{
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px rgba(224,0,0,.12);
-}
-
-
-  </style>
-  <link rel="stylesheet" href="css/moderno.css" />
-  <link rel="stylesheet" href="css/compu.css" />
+  <link rel="stylesheet" href="css/catalogo.css">
 </head>
 
 <body>
@@ -1169,7 +107,7 @@ header.nav-open nav{
              data-size-options="XS,S,M,L"
              data-article="ART-CH-REF">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/chaleco-reflectivo.webp');"></div>
+               style="background-image:url('productos/Indumentaria/chaleco-reflectivo.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Chaleco reflectivo tipo poncho</div>
@@ -1192,7 +130,7 @@ header.nav-open nav{
              data-size-options="2XS,XS,S,M,L,XL,2XL"
              data-article="ART-CHAQ-AM">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/chaquetilla-americana.webp');"></div>
+               style="background-image:url('productos/Indumentaria/chaquetilla-americana.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Chaquetilla americana</div>
@@ -1214,7 +152,7 @@ header.nav-open nav{
              data-size-options="XS,S,M,L,XL,2XL,3XL,4XL,5XL,6XL"
              data-article="ART-CHOM-PIQ">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/chomba-pique-bordada.webp');"></div>
+               style="background-image:url('productos/Indumentaria/chomba-pique-bordada.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Chomba piqué bordada</div>
@@ -1233,23 +171,47 @@ header.nav-open nav{
      
         <div class="product-card"
              data-category="correajes"
-             data-price="0"
-             data-article="ART-CIN-TAC"
-             data-stock="Stock a confirmar según modelo."
-             data-model-options="Cinto interno|Cinto externo"
-             data-model-prices="6900|10900"
-             data-model-images="productos/correajes/interno.webp|productos/correajes/externo.webp"
-             data-model-colors="Negro|Negro,Verde,Arena">
+             data-price="6900"
+             data-article="ART-CIN-INT"
+             data-stock="Stock a confirmar según talle."
+             data-size-options="100 cm,120 cm,140 cm">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/correajes/cintos.webp');"></div>
+               style="background-image:url('productos/correajes/interno.png'); background-position:center;"></div>
           <div class="product-body">
             <div class="product-tag">Correajes</div>
-            <div class="product-name">Cintos tácticos americanos</div>
+            <div class="product-name">Cinto interno americano</div>
             <div class="product-desc">
-              Elegí interno o externo, ambos regulables. Externo en colores verde, negro y arena e interno, solo negro.
+              Cinto táctico americano interno, regulable. Solo en color negro.
+  <br><br>
+Medidas: 100 cm, 120 cm y 140 cm.
             </div>
             <div class="product-footer">
-              <span class="product-price">Desde $6.900</span>
+              <span class="product-price">$6.900</span>
+              <button class="btn-small" type="button">Ver detalle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card"
+             data-category="correajes"
+             data-price="10900"
+             data-article="ART-CIN-EXT"
+             data-stock="Stock a confirmar según color y talle."
+             data-model-options="Negro|Verde|Arena"
+             data-model-images="productos/correajes/externo-negro-2.webp|productos/correajes/externo-verde-2.webp|productos/correajes/externo-arena-2.webp"
+             data-size-options="100 cm,120 cm,140 cm">
+          <div class="product-image product-image-contain"
+               style="background-image:url('productos/correajes/externo-todos-2.webp'); background-position:center;"></div>
+          <div class="product-body">
+            <div class="product-tag">Correajes</div>
+            <div class="product-name">Cinto externo americano</div>
+            <div class="product-desc">
+              Cinto táctico americano externo, regulable.
+  <br><br>
+Colores: negro, verde y arena. Medidas: 100 cm, 120 cm y 140 cm.
+            </div>
+            <div class="product-footer">
+              <span class="product-price">$10.900</span>
               <button class="btn-small" type="button">Ver detalle</button>
             </div>
           </div>
@@ -1261,7 +223,7 @@ header.nav-open nav{
              data-size-options="2XS,XS,S,M,L,XL,2XL,3XL,4XL,5XL"
              data-article="ART-GARIB">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/garibaldina.webp');"></div>
+               style="background-image:url('productos/Indumentaria/garibaldina.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Garibaldina</div>
@@ -1285,7 +247,7 @@ header.nav-open nav{
              data-article="ART-KEPI"
              data-stock="Stock a confirmar según modelo y cantidad.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/kepi-bordados-y-lisos.webp');"></div>
+               style="background-image:url('productos/accesorios/kepi-bordados-y-lisos.png');"></div>
 
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
@@ -1308,7 +270,7 @@ header.nav-open nav{
              data-article="ART-MOCH-45"
              data-stock="Stock a confirmar según cantidad.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/mochila-tactica-45-litros.webp');"></div>
+               style="background-image:url('productos/accesorios/mochila-tactica-45-litros.png');"></div>
 
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
@@ -1332,7 +294,7 @@ header.nav-open nav{
              data-article="ART-MUS-POL"
              data-stock="Stock a confirmar según cantidad.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/correajes/muslera-pistolera-polimero.webp');"></div>
+               style="background-image:url('productos/correajes/muslera-pistolera-polimero.png');"></div>
 
           <div class="product-body">
             <div class="product-tag">Correajes</div>
@@ -1357,7 +319,7 @@ header.nav-open nav{
              data-article="ART-CHA-MOL"
              data-stock="Stock a confirmar.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/chaleco-molle.webp');"></div>
+               style="background-image:url('productos/Indumentaria/chaleco-molle.png');"></div>
 
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
@@ -1381,7 +343,7 @@ header.nav-open nav{
              data-size-options="34,36,38,40,42,44,46,48,50,52,54,56,58,60,62,64,66,68"
              data-article="ART-PANT-RIP">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/pantalon-ripstop.webp');"></div>
+               style="background-image:url('productos/Indumentaria/pantalon-ripstop.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Pantalón ripstop</div>
@@ -1404,7 +366,7 @@ header.nav-open nav{
              data-article="ART-PORT-CRED"
              data-stock="Stock a confirmar.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/portacredenciales.webp');"></div>
+               style="background-image:url('productos/accesorios/portacredenciales.png');"></div>
 
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
@@ -1427,7 +389,7 @@ header.nav-open nav{
              data-article="ART-PORT-OBJ"
              data-stock="Stock a confirmar según modelo y cantidad.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/portaobjetos-cinturon.webp');"></div>
+               style="background-image:url('productos/accesorios/portaobjetos-cinturon.png');"></div>
 
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
@@ -1450,7 +412,7 @@ header.nav-open nav{
              data-size-options="XS,S,M,L,XL,2XL,3XL,4XL,5XL,6XL"
              data-article="ART-REM-MC">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/remera-estampada.webp');"></div>
+               style="background-image:url('productos/Indumentaria/remera-estampada.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Remera m/corta con estampa</div>
@@ -1473,7 +435,7 @@ header.nav-open nav{
              data-article="ART-TABL-PP"
              data-stock="Stock a confirmar según cantidad.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/tablilla-portapapeles.webp');"></div>
+               style="background-image:url('productos/accesorios/tablilla-portapapeles.png');"></div>
 
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
@@ -1495,7 +457,7 @@ header.nav-open nav{
              data-size-options="XS,S,M,L,XL,2XL,3XL,4XL,5XL,6XL"
              data-article="ART-TRIC">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/tricota.webp');"></div>
+               style="background-image:url('productos/Indumentaria/tricota.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Tricota</div>
@@ -1516,7 +478,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46,47"
              data-article="ART-BOR-CLA">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/clasico.webp');"></div>
+               style="background-image:url('productos/calzado/clasico.png');"></div>
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego clásico</div>
@@ -1537,7 +499,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46"
              data-article="ART-ZAP-PREM">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/zapato-premium.webp');"></div>
+               style="background-image:url('productos/calzado/zapato-premium.png');"></div>
           <div class="product-body">
             <div class="product-tag">Zapatos</div>
             <div class="product-name">Zapato premium</div>
@@ -1556,7 +518,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46,47"
              data-article="ART-BOR-ELITE">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/elite-premium.webp');"></div>
+               style="background-image:url('productos/calzado/elite-premium.png');"></div>
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Elite premium</div>
@@ -1577,7 +539,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46,47"
              data-article="ART-BOR-HEROS">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/heros.webp');"></div>
+               style="background-image:url('productos/calzado/heros.png');"></div>
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Heros</div>
@@ -1598,7 +560,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46,47"
              data-article="ART-BOR-CRONOS">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/cronos.webp');"></div>
+               style="background-image:url('productos/calzado/cronos.png');"></div>
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Cronos</div>
@@ -1619,7 +581,7 @@ header.nav-open nav{
      data-size-options="36,37,38,39,40,41,42,43,44,45,46"
      data-article="ART-BOR-APOLO">
   <div class="product-image product-image-contain"
-       style="background-image:url('productos/calzado/apolo.webp');"></div>
+       style="background-image:url('productos/calzado/apolo.png');"></div>
 
   <div class="product-body">
     <div class="product-tag">Borcegos</div>
@@ -1646,7 +608,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46"
              data-article="ART-BOR-COSTS">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/costurado.webp');"></div>
+               style="background-image:url('productos/calzado/costurado.png');"></div>
           <div class="product-body">
             <div class="product-tag">Borcegos</div>
             <div class="product-name">Borcego Costurado</div>
@@ -1665,7 +627,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46"
              data-article="ART-BOT-PVC">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/botin-suela-pvc.webp');"></div>
+               style="background-image:url('productos/calzado/botin-suela-pvc.png?v=2');"></div>
           <div class="product-body">
             <div class="product-tag">Botines</div>
             <div class="product-name">Botín suela PVC</div>
@@ -1684,7 +646,7 @@ header.nav-open nav{
              data-size-options="36,37,38,39,40,41,42,43,44,45,46"
              data-article="ART-BOT-PREM">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/calzado/botin-premium.webp');"></div>
+               style="background-image:url('productos/calzado/botin-premium.png');"></div>
           <div class="product-body">
             <div class="product-tag">Botines</div>
             <div class="product-name">Botín premium</div>
@@ -1704,7 +666,7 @@ header.nav-open nav{
      data-stock="Stock a confirmar.">
 
   <div class="product-image product-image-contain"
-       style="background-image:url('productos/calzado/apolo-eco.webp');"></div>
+       style="background-image:url('productos/calzado/apolo-eco.png');"></div>
 
   <div class="product-body">
     <div class="product-tag">Borcegos</div>
@@ -1732,9 +694,9 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-article="ART-ACC-POL"
              data-stock="Todos los modelos con botón lateral. Stock a confirmar según modelo."
              data-model-options="Portacargador|Portaesposa|Pistolera Bersa PRO|Pistolera Glock|Pistolera Beretta|Pistolera TPR 9"
-             data-model-images="productos/accesorios/portacargador.webp|productos/accesorios/portaesposas.webp|productos/accesorios/pistolera-pro.webp|productos/accesorios/pistolera-glock-houston.webp|productos/accesorios/pistolera-beretta-houston.webp|productos/accesorios/pistolera-tpr.webp">
+             data-model-images="productos/accesorios/portacargador.png|productos/accesorios/portaesposas.png|productos/accesorios/pistolera-pro.png|productos/accesorios/pistolera-glock-houston.png|productos/accesorios/pistolera-beretta-houston.png|productos/accesorios/pistolera-tpr.png">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/accesorios-polimero.webp');"></div>
+               style="background-image:url('productos/accesorios/accesorios-polimero.png');"></div>
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
             <div class="product-name">Accesorios de polímero</div>
@@ -1757,9 +719,9 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-stock="Venta sujeta a identificación. Consultar."
              data-model-options="Chapas (foto 1)|Chapas (foto 2)"
              data-model-prices="0|0"
-             data-model-images="productos/accesorios/chapas-1.webp|productos/accesorios/chapas-2.webp">
+             data-model-images="productos/accesorios/chapas-1.png|productos/accesorios/chapas-2.png">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/chapas-1.webp');"></div>
+               style="background-image:url('productos/accesorios/chapas-1.png');"></div>
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
             <div class="product-name">Chapas e insignias metalicas</div>
@@ -1780,10 +742,10 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-article="ART-CAMP-SOFT"
              data-stock="Stock a confirmar según color y talle."
              data-model-options="Arena|Azul|Negra"
-             data-model-images="productos/Indumentaria/campera-softshell-arena.webp|productos/Indumentaria/campera-softshell-azul.webp|productos/Indumentaria/campera-softshell-negra.webp"
-             data-gallery-arena="productos/Indumentaria/campera-softshell-arena.webp|productos/Indumentaria/campera-softshell-arena-atras.webp">
+             data-model-images="productos/Indumentaria/campera-softshell-arena.png|productos/Indumentaria/campera-softshell-azul.png|productos/Indumentaria/campera-softshell-negra.png"
+             data-gallery-arena="productos/Indumentaria/campera-softshell-arena.png|productos/Indumentaria/campera-softshell-arena-atras.png">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/campera-softshell-arena.webp');"></div>
+               style="background-image:url('productos/Indumentaria/campera-softshell-arena.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Campera Softshell</div>
@@ -1807,7 +769,7 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-article="ART-CHA-PORTA"
              data-stock="Stock a confirmar según talle y configuración.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/chaleco-portaplaca-portaaccesorios.webp');"></div>
+               style="background-image:url('productos/Indumentaria/chaleco-portaplaca-portaaccesorios.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Chaleco porta placa / porta accesorios</div>
@@ -1829,7 +791,7 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-article="ART-BAJO-CHAL"
              data-stock="Stock a confirmar según talle.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/bajo-chaleco-mangas-ripstop.webp');"></div>
+               style="background-image:url('productos/Indumentaria/bajo-chaleco-mangas-ripstop.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Bajo chaleco con mangas</div>
@@ -1848,16 +810,17 @@ Sus características son las mismas que las del borcego estándar, con excepció
      data-category="correajes"
      data-price="0"
      data-article="ART-MOR-MUS"
-     data-stock="Stock a confirmar según cantidad.">
+     data-stock="Stock a confirmar según cantidad."
+     data-gallery-default="productos/correajes/morral-muslera.png|productos/correajes/morral-muslera-atras.png">
 
   <div class="product-image product-image-contain"
-       style="background-image:url('productos/correajes/morral-muslera.webp');"></div>
+       style="background-image:url('productos/correajes/morral-muslera.png');"></div>
 
   <div class="product-body">
     <div class="product-tag">Correajes</div>
     <div class="product-name">Morral muslera táctico</div>
     <div class="product-desc">
-      Morral muslera con sujeción a cinturón y pierna.
+      Morral muslera con sujeción a cinturón y pierna. Vista frontal y trasera disponibles.
     </div>
     <div class="product-footer">
       <span class="product-price">Consultar</span>
@@ -1874,7 +837,7 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-article="ART-PORT-BOTI"
              data-stock="Stock a confirmar.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/portabotiquin.webp');"></div>
+               style="background-image:url('productos/accesorios/portabotiquin.png');"></div>
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
             <div class="product-name">Portabotiquín</div>
@@ -1895,7 +858,7 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-article="ART-PORT-CIN"
              data-stock="Stock a confirmar según modelo.">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/portaobjetos-cinto.webp');"></div>
+               style="background-image:url('productos/accesorios/portaobjetos-cinto.png');"></div>
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
             <div class="product-name">Porta objetos para cinto</div>
@@ -1916,9 +879,9 @@ Sus características son las mismas que las del borcego estándar, con excepció
              data-article="ART-GUA-CON"
              data-stock="Stock a confirmar según color y talle."
              data-model-options="Negro|Arena"
-             data-model-images="productos/accesorios/guantes-dedos-negro.webp|productos/accesorios/guantes-dedos-arena.webp">
+             data-model-images="productos/accesorios/guantes-dedos-negro.png|productos/accesorios/guantes-dedos-arena.png">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/guantes-condedos.webp');"></div>
+               style="background-image:url('productos/accesorios/guantes-condedos.png');"></div>
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
             <div class="product-name">Guantes tácticos con dedos</div>
@@ -1933,25 +896,25 @@ Sus características son las mismas que las del borcego estándar, con excepció
         </div>
 
           <div class="product-card"
-             data-category="accesorios"
+             data-category="correajes"
              data-price="9900"
-             data-article="ART-GUA-CON"
+             data-article="ART-CIN-HEB"
              data-stock="Stock a confirmar según color y talle."
              data-model-options="Negro|Arena|Verde|Gris"
-             data-model-images="productos/correajes/negro.webp|productos/correajes/arena.webp|productos/correajes/verde.webp|productos/correajes/gris.webp"
-            data-size-options="100 cm,110 cm,120 cm">
+             data-model-images="productos/correajes/hebilla-negro.webp|productos/correajes/hebilla-arena.webp|productos/correajes/hebilla-verde.webp|productos/correajes/hebilla-gris.webp"
+            data-size-options="100 cm,120 cm,140 cm">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/correajes/cintos-todos.webp');"></div>
+               style="background-image:url('productos/correajes/hebilla-todos-2.webp'); background-position:center;"></div>
           <div class="product-body">
             <div class="product-tag">Correajes</div>
-            <div class="product-name">Cinturon Interno Americano Hebilla Automatica</div>
+            <div class="product-name">Cinto interno hebilla automática</div>
             <div class="product-desc">
-              Confeccionado en Cinta Punta diamante, la mas fuerte del mercado, en Polipropileno, 38mm de alto y ajustable en largo, hecha en PETG Contamos con 3 talles por color, Tener en cuenta al momento de realizar la compra, sale el talle seleccionado al momento de la misma.
+              Cinturón de poliéster de excelente calidad, práctico y versátil. Cuenta con hebilla de acetal, liviana y durable. Excelente relación precio-calidad.
   <br><br>
-El cinto no contiene metal, lo que lo hace perfecto para viajar o pasar por detectores de metales de forma comoda.
+Colores: negro, arena, verde y gris. Medidas: 100 cm, 120 cm y 140 cm.
             </div>
             <div class="product-footer">
-              <span class="product-price">$9900</span>
+              <span class="product-price">$9.900</span>
               <button class="btn-small" type="button">Ver detalle</button>
             </div>
           </div>
@@ -1964,9 +927,9 @@ El cinto no contiene metal, lo que lo hace perfecto para viajar o pasar por dete
              data-article="ART-GUA-SIN"
              data-stock="Stock a confirmar según color y talle."
              data-model-options="Negro|Arena|Verde"
-             data-model-images="productos/accesorios/guantes-sindedos-negro.webp|productos/accesorios/guantes-sindedos-arena.webp|productos/accesorios/guantes-sindedos-verde.webp">
+             data-model-images="productos/accesorios/guantes-sindedos-negro.png|productos/accesorios/guantes-sindedos-arena.png|productos/accesorios/guantes-sindedos-verde.png">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/guantes-sindedos-todos.webp');"></div>
+               style="background-image:url('productos/accesorios/guantes-sindedos-todos.png');"></div>
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
             <div class="product-name">Guantes tácticos sin dedos</div>
@@ -1988,12 +951,12 @@ El cinto no contiene metal, lo que lo hace perfecto para viajar o pasar por dete
              data-color-options="Arena|Negro"
              data-color-models-arena="Portacargador|Portahandy|Porta objetos / celular"
              data-color-prices-arena="Consultar"
-             data-color-images-arena="productos/accesorios/portacargador-molle-arena.webp|productos/accesorios/portahandy-molle-arena.webp|productos/accesorios/portaobjetos-celular-molle-arena.webp"
+             data-color-images-arena="productos/accesorios/portacargador-molle-arena.png|productos/accesorios/portahandy-molle-arena.png|productos/accesorios/portaobjetos-celular-molle-arena.png"
              data-color-models-negro="Portaesposa MOLLE|Portacargador doble MOLLE|Pistolera universal MOLLE"
              data-color-prices-negro="Consultar"
-             data-color-images-negro="productos/accesorios/portaesposa-molle.webp|productos/accesorios/portacargador-doble-molle.webp|productos/accesorios/pistolera-universal-molle.webp">
+             data-color-images-negro="productos/accesorios/portaesposa-molle.png|productos/accesorios/portacargador-doble-molle.png|productos/accesorios/pistolera-universal-molle.png">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/accesorios/accesorios-chaleco-molle-arena.webp');"></div>
+               style="background-image:url('productos/accesorios/accesorios-chaleco-molle-arena.png');"></div>
           <div class="product-body">
             <div class="product-tag">Accesorios</div>
             <div class="product-name">Accesorios para chaleco MOLLE</div>
@@ -2018,7 +981,7 @@ El cinto no contiene metal, lo que lo hace perfecto para viajar o pasar por dete
              data-size-options="34,36,38,40,42,44,46,48,50,52,54,56,58,60"
              data-article="ART-CAM-ML">
           <div class="product-image product-image-contain"
-               style="background-image:url('productos/Indumentaria/camisa-manga-larga.webp');"></div>
+               style="background-image:url('productos/Indumentaria/camisa-manga-larga.png');"></div>
           <div class="product-body">
             <div class="product-tag">Indumentaria</div>
             <div class="product-name">Camisa manga larga</div>
@@ -2118,10 +1081,10 @@ El cinto no contiene metal, lo que lo hace perfecto para viajar o pasar por dete
             <input id="checkout-email" type="email" placeholder="Correo (opcional)" />
           </div>
 
-          <p class="cart-aviso" id="cart-aviso" role="status" hidden></p>
-          <button class="btn-cart" type="button" onclick="finalizarCompraWhatsApp()">
+          <button class="btn-cart" id="btn-enviar-pedido" type="button">
             Enviar pedido por WhatsApp
           </button>
+          <p class="form-aviso" id="aviso-pedido" role="alert" hidden></p>
 
         </aside>
       </div>
@@ -2191,900 +1154,11 @@ El cinto no contiene metal, lo que lo hace perfecto para viajar o pasar por dete
   </div>
 
   <footer>
-    © <span data-anio>2025</span> Segudab — Todos los derechos reservados.
+    © 2025 Segudab — Todos los derechos reservados.
   </footer>
 
-  <script>
-
-    const header = document.getElementById('site-header');
-    const toggle = document.getElementById('mobile-toggle');
-    const nav = document.getElementById('main-nav');
-    const overlay = document.getElementById('nav-overlay');
-
-    const productsItem = document.getElementById('nav-products');
-    const productsLink = document.getElementById('products-link');
-
-    function closeMenu(){
-      header.classList.remove('nav-open');
-      toggle.setAttribute('aria-expanded','false');
-      overlay.setAttribute('aria-hidden','true');
-      productsItem.classList.remove('open');
-    }
-
-    function openMenu(){
-      header.classList.add('nav-open');
-      toggle.setAttribute('aria-expanded','true');
-      overlay.setAttribute('aria-hidden','false');
-    }
-
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        const isOpen = header.classList.contains('nav-open');
-        isOpen ? closeMenu() : openMenu();
-      });
-    }
-
-    
-    if (overlay) overlay.addEventListener('click', closeMenu);
-
-    if (nav) {
-      nav.addEventListener('click', (e) => {
-        const a = e.target.closest('a');
-        if (!a) return;
-
-        if (a === productsLink && window.matchMedia('(max-width: 980px)').matches) {
-          e.preventDefault();
-          productsItem.classList.toggle('open');
-          return;
-        }
-
-        closeMenu();
-      });
-    }
-
-    window.addEventListener('resize', () => {
-      if (!window.matchMedia('(max-width: 980px)').matches) {
-        closeMenu();
-      }
-    });
-
-    const CART_KEY = 'segudab_cart';
-    let cart = [];
-    let currentProduct = null;
-
-    const MP_LINK = 'https://mpago.la/tu_link_de_pago';
-
-    let visibleProductCards = [];
-    let currentProductIndex = -1;
-    let searchTerm = '';
-
-    let currentGallery = [];
-    let galleryIndex = 0;
-
-    function loadCart() {
-      const stored = localStorage.getItem(CART_KEY);
-      if (!stored) return;
-      try {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) cart = parsed;
-      } catch (e) {
-        console.error('Error leyendo carrito de localStorage', e);
-      }
-    }
-
-    function mostrarAvisoCarrito(texto, tipo) {
-      const el = document.getElementById('cart-aviso');
-      if (!el) return;
-      el.textContent = texto;
-      el.className = 'cart-aviso ' + (tipo || '');
-      el.hidden = false;
-    }
-
-    function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
-    function formatPrice(value) { return Number(value).toLocaleString('es-AR'); }
-
-    function renderCart() {
-      const cartItemsContainer = document.getElementById('cart-items');
-      const cartCount = document.getElementById('cart-count');
-      const cartTotal = document.getElementById('cart-total');
-
-      cartItemsContainer.innerHTML = '';
-
-      if (cart.length === 0) {
-        cartItemsContainer.innerHTML = '<div class="cart-empty">Todavía no agregaste productos.</div>';
-        cartCount.textContent = '0';
-        cartTotal.textContent = '$0';
-        return;
-      }
-
-      let total = 0;
-      let count = 0;
-
-      cart.forEach(item => {
-        total += item.price * item.qty;
-        count += item.qty;
-
-        const div = document.createElement('div');
-        div.className = 'cart-item';
-        div.innerHTML = `
-          <div class="cart-item-main">
-            <span class="cart-item-name">${item.name}</span>
-            <span class="cart-item-subtotal">$${formatPrice(item.price * item.qty)}</span>
-          </div>
-          <div class="cart-item-meta">
-            Variante: ${item.size || 'A coordinar'}
-          </div>
-          <div class="cart-item-actions">
-            <button class="qty-btn" data-action="decrease" data-name="${item.name}" data-size="${item.size}">−</button>
-            <span class="cart-item-qty">${item.qty}</span>
-            <button class="qty-btn" data-action="increase" data-name="${item.name}" data-size="${item.size}">+</button>
-            <button class="remove-btn" data-action="remove" data-name="${item.name}" data-size="${item.size}">✕</button>
-          </div>
-        `;
-        cartItemsContainer.appendChild(div);
-      });
-
-      cartCount.textContent = count;
-      cartTotal.textContent = '$' + formatPrice(total);
-    }
-
-    function addToCart(name, price, size = 'A coordinar', qty = 1) {
-      const existing = cart.find(p => p.name === name && p.size === size);
-      if (existing) existing.qty += qty;
-      else cart.push({ name, price: Number(price), qty: qty, size });
-      saveCart();
-      renderCart();
-    }
-
-    function updateItemQty(name, size, delta) {
-      const item = cart.find(p => p.name === name && p.size === size);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty < 1) item.qty = 1;
-      saveCart();
-      renderCart();
-    }
-
-    function removeFromCart(name, size) {
-      const index = cart.findIndex(p => p.name === name && p.size === size);
-      if (index !== -1) {
-        cart.splice(index, 1);
-        saveCart();
-        renderCart();
-      }
-    }
-
-    const sizeOptionsByCategory = {
-      botas: ['38','39','40','41','42','43','44','45'],
-      correajes: ['S','M','L','XL'],
-      accesorios: ['Único'],
-      indumentaria: ['S','M','L','XL','XXL'],
-      zapatos: ['38','39','40','41','42','43','44','45'],
-      borcegos: ['38','39','40','41','42','43','44','45'],
-      botines: ['38','39','40','41','42','43','44','45'],
-    };
-
-    function updateGalleryArrows() {
-      const prev = document.getElementById('gallery-prev-btn');
-      const next = document.getElementById('gallery-next-btn');
-      const show = currentGallery && currentGallery.length > 1;
-
-      if (prev) prev.style.display = show ? 'flex' : 'none';
-      if (next) next.style.display = show ? 'flex' : 'none';
-    }
-
-    function setGalleryIndex(idx) {
-      const detailImage = document.getElementById('detail-image');
-      if (!currentGallery || !currentGallery.length) return;
-
-      galleryIndex = (idx + currentGallery.length) % currentGallery.length;
-      const url = currentGallery[galleryIndex];
-
-      if (detailImage && url) {
-        detailImage.style.backgroundImage = `url('${url}')`;
-        if (currentProduct) currentProduct.imageUrl = url;
-      }
-    }
-
-    function showNextGallery() { setGalleryIndex(galleryIndex + 1); }
-    function showPrevGallery() { setGalleryIndex(galleryIndex - 1); }
-
-    function openProductDetail(card) {
-      const overlay = document.getElementById('product-detail-overlay');
-      const nameEl = card.querySelector('.product-name');
-      const descEl = card.querySelector('.product-desc');
-      const tagEl  = card.querySelector('.product-tag');
-      const imgEl  = card.querySelector('.product-image');
-
-      const name = nameEl ? nameEl.textContent.trim() : '';
-      const desc = descEl ? descEl.textContent.trim() : '';
-      const tag  = tagEl ? tagEl.textContent.trim() : '';
-      const cat  = card.dataset.category || '';
-      const basePrice = Number(card.dataset.price || 0);
-      const article = card.dataset.article || '';
-      const stockTextFromCard = card.dataset.stock;
-
-      let bg = imgEl ? imgEl.style.backgroundImage : '';
-      let imageUrl = '';
-      if (bg && bg.startsWith('url')) {
-        imageUrl = bg.slice(4, -1).replace(/["']/g, '');
-      }
-
-      const modelOptionsRaw = card.dataset.modelOptions;
-      const modelImagesRaw  = card.dataset.modelImages;
-      const modelPricesRaw  = card.dataset.modelPrices;
-      const modelColorsRaw  = card.dataset.modelColors;
-
-      const modelOptions = modelOptionsRaw ? modelOptionsRaw.split('|').map(s => s.trim()).filter(Boolean) : null;
-      const modelImages  = modelImagesRaw  ? modelImagesRaw.split('|').map(s => s.trim()).filter(Boolean) : null;
-      const modelPrices  = modelPricesRaw  ? modelPricesRaw.split('|').map(s => Number(String(s).trim() || 0)) : null;
-      const modelColors  = modelColorsRaw  ? modelColorsRaw.split('|').map(s => s.trim()) : null;
-
-      const colorOptionsRaw = card.dataset.colorOptions;
-      const colorOptions = colorOptionsRaw ? colorOptionsRaw.split('|').map(s => s.trim()).filter(Boolean) : null;
-
-      function readColorBundle(colorName) {
-        const key = (colorName || '').toLowerCase();
-        const modelsRaw = card.dataset['colorModels' + key.charAt(0).toUpperCase() + key.slice(1)] || card.getAttribute('data-color-models-' + key);
-        const pricesRaw = card.dataset['colorPrices' + key.charAt(0).toUpperCase() + key.slice(1)] || card.getAttribute('data-color-prices-' + key);
-        const imagesRaw = card.dataset['colorImages' + key.charAt(0).toUpperCase() + key.slice(1)] || card.getAttribute('data-color-images-' + key);
-
-        const models = modelsRaw ? String(modelsRaw).split('|').map(s => s.trim()).filter(Boolean) : [];
-        const prices = pricesRaw ? String(pricesRaw).split('|').map(s => Number(String(s).trim() || 0)) : [];
-        const images = imagesRaw ? String(imagesRaw).split('|').map(s => s.trim()).filter(Boolean) : [];
-        return { models, prices, images };
-      }
-
-      currentProduct = {
-        name,
-        price: basePrice,
-        category: cat,
-        imageUrl,
-        tag,
-        desc,
-        article,
-        modelOptions,
-        modelImages,
-        modelPrices,
-        modelColors,
-        colorOptions,
-        readColorBundle
-      };
-
-      if (!visibleProductCards.length) buildVisibleProductCards();
-      currentProductIndex = visibleProductCards.indexOf(card);
-      if (currentProductIndex === -1) {
-        buildVisibleProductCards();
-        currentProductIndex = visibleProductCards.indexOf(card);
-      }
-
-      const detailImage   = document.getElementById('detail-image');
-      const detailTag     = document.getElementById('detail-tag');
-      const detailName    = document.getElementById('detail-name');
-      const detailDesc    = document.getElementById('detail-desc');
-      const detailPrice   = document.getElementById('detail-price');
-      const detailSize    = document.getElementById('detail-size');
-      const detailQty     = document.getElementById('detail-qty');
-      const detailArticle = document.getElementById('detail-article');
-      const detailStock   = document.getElementById('detail-stock');
-      const sizeLabelEl   = document.getElementById('detail-size-label');
-
-      const colorWrap   = document.getElementById('detail-color-wrap');
-      const colorSelect = document.getElementById('detail-color');
-
-      const talleWrap   = document.getElementById('detail-talle-wrap');
-      const talleSelect = document.getElementById('detail-talle');
-
-      if (colorWrap) colorWrap.style.display = 'none';
-      if (colorSelect) colorSelect.innerHTML = '';
-
-      if (talleWrap) talleWrap.style.display = 'none';
-      if (talleSelect) talleSelect.innerHTML = '';
-
-      detailSize.innerHTML = '';
-
-      currentGallery = imageUrl ? [imageUrl] : [];
-      detailImage.style.backgroundImage = imageUrl ? `url('${imageUrl}')` : 'none';
-      updateGalleryArrows();
-
-      if (imgEl && imgEl.classList.contains('product-image-contain')) {
-        detailImage.classList.add('detail-image-contain');
-      } else {
-        detailImage.classList.remove('detail-image-contain');
-      }
-
-      detailTag.textContent = tag;
-      detailName.textContent = name;
-      detailDesc.textContent = desc;
-
-
-const relatedWrap = document.getElementById('detail-related-actions');
-if (relatedWrap) {
-  relatedWrap.innerHTML = '';
-
-  if (article === 'ART-BOR-APOLO') {
-    const btnEco = document.createElement('button');
-    btnEco.type = 'button';
-    btnEco.textContent = '♻️ Ver versión ecológica';
-    btnEco.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const target = document.querySelector('.product-card[data-article="ART-BOR-APOLO-ECO"]');
-      if (target) openProductDetail(target);
-    });
-    relatedWrap.appendChild(btnEco);
-  }
-
-  if (article === 'ART-BOR-APOLO-ECO') {
-    const btnOrig = document.createElement('button');
-    btnOrig.type = 'button';
-    btnOrig.textContent = 'Ver versión estándar';
-    btnOrig.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const target = document.querySelector('.product-card[data-article="ART-BOR-APOLO"]');
-      if (target) openProductDetail(target);
-    });
-    relatedWrap.appendChild(btnOrig);
-  }
-}
-
-      
-      if (detailStock) {
-        detailStock.textContent = stockTextFromCard
-          ? stockTextFromCard
-          : 'Stock a confirmar según talle y cantidad.';
-      }
-
-      if (detailArticle) {
-        if (article) {
-          detailArticle.textContent = 'Artículo: ' + article;
-          detailArticle.style.display = 'block';
-        } else {
-          detailArticle.style.display = 'none';
-        }
-      }
-
-      function setDetailPrice(p) {
-        const n = Number(p || 0);
-        currentProduct.price = n;
-        detailPrice.textContent = n > 0 ? ('$' + formatPrice(n)) : 'Consultar';
-      }
-
-      function setDetailImage(url) {
-        if (!url) return;
-        detailImage.style.backgroundImage = `url('${url}')`;
-        currentProduct.imageUrl = url;
-      }
-
-      function fillTallesIfAny() {
-        if (!talleWrap || !talleSelect) return;
-
-        const customSizes = card.dataset.sizeOptions;
-        if (!customSizes) {
-          talleWrap.style.display = 'none';
-          talleSelect.innerHTML = '';
-          return;
-        }
-
-        
-        const talles = customSizes.split(',').map(s => s.trim()).filter(Boolean);
-        if (!talles.length) {
-          talleWrap.style.display = 'none';
-          talleSelect.innerHTML = '';
-          return;
-        }
-
-        talleWrap.style.display = 'flex';
-        talleWrap.style.flexDirection = 'column';
-        talleSelect.innerHTML = '';
-
-        talles.forEach(t => {
-          const opt = document.createElement('option');
-          opt.value = t;
-          opt.textContent = t;
-          talleSelect.appendChild(opt);
-        });
-
-        talleSelect.selectedIndex = 0;
-      }
-
-      if (colorSelect) colorSelect.onchange = null;
-      detailSize.onchange = null;
-
-      if (Array.isArray(currentProduct.colorOptions) && currentProduct.colorOptions.length) {
-        if (sizeLabelEl) sizeLabelEl.textContent = 'Modelo';
-        fillTallesIfAny();
-
-        if (colorWrap) {
-          colorWrap.style.display = 'flex';
-          colorWrap.style.flexDirection = 'column';
-        }
-
-        colorSelect.innerHTML = '';
-        currentProduct.colorOptions.forEach(c => {
-          const opt = document.createElement('option');
-          opt.value = c;
-          opt.textContent = c;
-          colorSelect.appendChild(opt);
-        });
-
-        function applySelectedModelFromSize() {
-          const opt = detailSize.options[detailSize.selectedIndex];
-          if (!opt) return;
-
-          const img = opt.dataset.img || '';
-          const prc = opt.dataset.price ? Number(opt.dataset.price) : 0;
-
-          currentGallery = img ? [img] : [];
-          galleryIndex = 0;
-          if (currentGallery[0]) setDetailImage(currentGallery[0]);
-          updateGalleryArrows();
-
-          setDetailPrice(prc);
-        }
-
-        function fillModelsForColor(colorName) {
-          const bundle = currentProduct.readColorBundle(colorName);
-
-          detailSize.innerHTML = '';
-          bundle.models.forEach((m, idx) => {
-            const opt = document.createElement('option');
-            opt.value = m;
-            opt.textContent = m;
-            opt.dataset.price = String(bundle.prices[idx] ?? 0);
-            opt.dataset.img = bundle.images[idx] ?? '';
-            detailSize.appendChild(opt);
-          });
-
-          if (!detailSize.options.length) {
-            currentGallery = currentProduct.imageUrl ? [currentProduct.imageUrl] : [];
-            galleryIndex = 0;
-            if (currentGallery[0]) setDetailImage(currentGallery[0]);
-            updateGalleryArrows();
-            setDetailPrice(currentProduct.price);
-            return;
-          }
-
-          detailSize.selectedIndex = 0;
-          applySelectedModelFromSize();
-        }
-
-        fillModelsForColor(colorSelect.value);
-
-        colorSelect.onchange = () => fillModelsForColor(colorSelect.value);
-        detailSize.onchange  = () => applySelectedModelFromSize();
-      }
-      else if (Array.isArray(currentProduct.modelOptions) && currentProduct.modelOptions.length) {
-        if (sizeLabelEl) sizeLabelEl.textContent = 'Modelo';
-        fillTallesIfAny();
-
-        currentProduct.modelOptions.forEach((m, idx) => {
-          const opt = document.createElement('option');
-          opt.value = m;
-          opt.textContent = m;
-
-          const prc = currentProduct.modelPrices && currentProduct.modelPrices[idx] != null
-            ? Number(currentProduct.modelPrices[idx] || 0)
-            : currentProduct.price;
-
-          const img = currentProduct.modelImages && currentProduct.modelImages[idx]
-            ? currentProduct.modelImages[idx]
-            : currentProduct.imageUrl;
-
-          opt.dataset.price = String(prc);
-          opt.dataset.img = img || '';
-          detailSize.appendChild(opt);
-        });
-
-        function setColorsForModel(modelIndex) {
-          if (!colorWrap || !colorSelect) return;
-
-          const colorsStr = currentProduct.modelColors && currentProduct.modelColors[modelIndex]
-            ? currentProduct.modelColors[modelIndex]
-            : '';
-
-          const colors = String(colorsStr).split(',').map(c => c.trim()).filter(Boolean);
-
-          if (colors.length <= 1) {
-            colorWrap.style.display = 'none';
-            colorSelect.innerHTML = '';
-            if (colors[0]) {
-              const o = document.createElement('option');
-              o.value = colors[0];
-              o.textContent = colors[0];
-              colorSelect.appendChild(o);
-            }
-            return;
-          }
-
-          colorWrap.style.display = 'flex';
-          colorWrap.style.flexDirection = 'column';
-          colorSelect.innerHTML = '';
-          colors.forEach(c => {
-            const o = document.createElement('option');
-            o.value = c;
-            o.textContent = c;
-            colorSelect.appendChild(o);
-          });
-        }
-
-        function applySelectedModel() {
-          const opt = detailSize.options[detailSize.selectedIndex];
-          if (!opt) return;
-
-          const img = opt.dataset.img || '';
-          const prc = opt.dataset.price ? Number(opt.dataset.price) : 0;
-          const model = (opt.value || '').trim().toLowerCase();
-
-          if (model === 'arena' && card.dataset.galleryArena) {
-            currentGallery = card.dataset.galleryArena.split('|').map(s => s.trim()).filter(Boolean);
-          } else if (card.dataset.galleryDefault) {
-            currentGallery = card.dataset.galleryDefault.split('|').map(s => s.trim()).filter(Boolean);
-          } else {
-            currentGallery = img ? [img] : [];
-          }
-          galleryIndex = 0;
-
-          if (currentGallery[0]) setDetailImage(currentGallery[0]);
-          updateGalleryArrows();
-
-          setDetailPrice(prc);
-          setColorsForModel(detailSize.selectedIndex);
-        }
-
-        applySelectedModel();
-        detailSize.onchange = () => applySelectedModel();
-      }
-      else {
-        if (sizeLabelEl) sizeLabelEl.textContent = 'Talle';
-        if (talleWrap) talleWrap.style.display = 'none';
-        if (talleSelect) talleSelect.innerHTML = '';
-
-        const customSizes = card.dataset.sizeOptions;
-        const options = customSizes
-          ? customSizes.split(',').map(s => s.trim()).filter(Boolean)
-          : (sizeOptionsByCategory[cat] || ['A coordinar']);
-
-        options.forEach(talle => {
-          const opt = document.createElement('option');
-          opt.value = talle;
-          opt.textContent = talle;
-          detailSize.appendChild(opt);
-        });
-
-        currentGallery = card.dataset.galleryDefault
-          ? card.dataset.galleryDefault.split('|').map(s => s.trim()).filter(Boolean)
-          : (imageUrl ? [imageUrl] : []);
-        galleryIndex = 0;
-
-        if (currentGallery[0]) setDetailImage(currentGallery[0]);
-        updateGalleryArrows();
-
-        setDetailPrice(currentProduct.price);
-      }
-
-      detailQty.value = 1;
-      overlay.style.display = 'flex';
-    }
-
-    function closeProductDetail() {
-      const overlay = document.getElementById('product-detail-overlay');
-      overlay.style.display = 'none';
-      currentProduct = null;
-      currentProductIndex = -1;
-      currentGallery = [];
-      galleryIndex = 0;
-      updateGalleryArrows();
-    }
-
-    function buildVisibleProductCards() {
-      visibleProductCards = Array.from(document.querySelectorAll('.product-card'))
-        .filter(card => card.style.display !== 'none');
-    }
-
-    function showNextProduct() {
-      if (!visibleProductCards.length) buildVisibleProductCards();
-      if (!visibleProductCards.length) return;
-
-      if (currentProductIndex < 0) currentProductIndex = 0;
-
-      let newIndex = currentProductIndex + 1;
-      if (newIndex >= visibleProductCards.length) newIndex = 0;
-
-      openProductDetail(visibleProductCards[newIndex]);
-    }
-
-    function showPrevProduct() {
-      if (!visibleProductCards.length) buildVisibleProductCards();
-      if (!visibleProductCards.length) return;
-
-      if (currentProductIndex < 0) currentProductIndex = 0;
-
-      let newIndex = currentProductIndex - 1;
-      if (newIndex < 0) newIndex = visibleProductCards.length - 1;
-
-      openProductDetail(visibleProductCards[newIndex]);
-    }
-
-    document.getElementById('cart-items').addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-
-      const action = btn.dataset.action;
-      const name = btn.dataset.name;
-      const size = btn.dataset.size;
-      if (!action || !name) return;
-
-      if (action === 'increase') updateItemQty(name, size, 1);
-      else if (action === 'decrease') updateItemQty(name, size, -1);
-      else if (action === 'remove') removeFromCart(name, size);
-    });
-
-    function finalizarCompraWhatsApp() {
-      if (cart.length === 0) {
-        mostrarAvisoCarrito('Primero agregá productos al carrito.', 'error');
-        return;
-      }
-
-      const nombre = document.getElementById('checkout-nombre').value.trim();
-      const telefono = document.getElementById('checkout-telefono').value.trim();
-      const email = document.getElementById('checkout-email').value.trim();
-
-      if (!nombre || !telefono) {
-        mostrarAvisoCarrito('Completá nombre y teléfono para enviar el pedido.', 'error');
-        return;
-      }
-
-      let texto = 'Hola Segudab, quiero hacer un pedido desde la web:\n\n';
-      texto += 'Nombre: ' + nombre + '\n';
-      texto += 'Teléfono: ' + telefono + '\n';
-      if (email) texto += 'Email: ' + email + '\n';
-      texto += '\nProductos:\n';
-
-      let total = 0;
-      let aConsultar = 0;
-      cart.forEach(item => {
-        total += item.price * item.qty;
-        if (!(item.price > 0)) aConsultar++;
-        texto += '- ' + item.qty + ' x ' + item.name + ' (Variante: ' + (item.size || 'A coordinar') + ')' +
-          (item.price > 0 ? ' — $' + formatPrice(item.price) + ' c/u' : ' — precio a consultar') + '\n';
-      });
-
-      texto += '\nTotal estimado: $' + formatPrice(total) + (aConsultar ? ' (+ ' + aConsultar + ' a consultar)' : '') + '\n';
-      texto += '\n¿Me podrían confirmar stock, precio final y formas de pago?';
-
-      const numero = '5491137286846';
-      window.open('https://wa.me/' + numero + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
-      mostrarAvisoCarrito('Abrimos WhatsApp con tu pedido. Solo falta tocar "Enviar".', 'ok');
-    }
-
-
-    let currentCategory = 'all';
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const filterPrice = document.getElementById('filter-price');
-    const clearFiltersBtn = document.getElementById('clear-filters');
-
-    function updateProductCount() {
-      const label = document.getElementById('product-count-text');
-      const visible = visibleProductCards.length;
-      if (label) label.textContent = visible === 1 ? 'Mostrando 1 producto' : `Mostrando ${visible} productos`;
-    }
-
-    function loadCategoryFromURL() {
-      const params = new URLSearchParams(window.location.search);
-      const cat = params.get('cat');
-      if (!cat) return;
-
-      const btn = document.querySelector(`.filter-btn[data-category="${cat}"]`);
-      if (btn) {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCategory = cat;
-      }
-    }
-
-    function applyFilters() {
-      const priceFilter = filterPrice.value;
-      const cards = document.querySelectorAll('.product-card');
-      visibleProductCards = [];
-
-      cards.forEach(card => {
-        const cardCat = card.dataset.category;
-        let priceValue = Number(card.dataset.price) || 0;
-        if (!priceValue && card.dataset.modelPrices) {
-          const precios = card.dataset.modelPrices.split('|').map(Number).filter(n => n > 0);
-          if (precios.length) priceValue = Math.min(...precios);
-        }
-        let show = true;
-
-        if (currentCategory === 'calzado') {
-          if (!['zapatos','borcegos','botines','botas'].includes(cardCat)) show = false;
-        } else if (currentCategory !== 'all' && cardCat !== currentCategory) {
-          show = false;
-        }
-
-        if (priceFilter !== 'all') {
-          if (!priceValue) show = false;
-          if (priceFilter === 'low' && priceValue >= 20000) show = false;
-          if (priceFilter === 'mid' && (priceValue < 20000 || priceValue > 40000)) show = false;
-          if (priceFilter === 'high' && priceValue <= 40000) show = false;
-        }
-
-        if (searchTerm) {
-          const nameEl = card.querySelector('.product-name');
-          const descEl = card.querySelector('.product-desc');
-          const text = ((nameEl ? nameEl.textContent : '') + ' ' + (descEl ? descEl.textContent : '')).toLowerCase();
-          if (!text.includes(searchTerm)) show = false;
-        }
-
-        card.style.display = show ? 'block' : 'none';
-        if (show) visibleProductCards.push(card);
-      });
-
-      updateProductCount();
-    }
-
-    filterButtons.forEach(btn => {
-      const cat = btn.dataset.category;
-      if (!cat) return;
-
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCategory = btn.dataset.category;
-        applyFilters();
-      });
-    });
-
-    filterPrice.addEventListener('change', applyFilters);
-
-    if (clearFiltersBtn) {
-      clearFiltersBtn.addEventListener('click', () => {
-        currentCategory = 'all';
-        const allBtn = document.querySelector('.filter-btn[data-category="all"]');
-        if (allBtn) {
-          filterButtons.forEach(b => b.classList.remove('active'));
-          allBtn.classList.add('active');
-        }
-        filterPrice.value = 'all';
-        const filterSearch = document.getElementById('filter-search');
-        searchTerm = '';
-        if (filterSearch) filterSearch.value = '';
-        applyFilters();
-      });
-    }
-
-    function setupProductDetailEvents() {
-      const cards = document.querySelectorAll('.product-card');
-
-      cards.forEach(card => {
-        card.addEventListener('click', () => openProductDetail(card));
-
-        const btn = card.querySelector('.btn-small');
-        if (btn) {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openProductDetail(card);
-          });
-        }
-      });
-
-      const overlay = document.getElementById('product-detail-overlay');
-      const closeBtn = document.getElementById('detail-close-btn');
-      const addBtn = document.getElementById('detail-add-btn');
-      const prevBtn = document.getElementById('detail-prev-btn');
-      const nextBtn = document.getElementById('detail-next-btn');
-
-      const gPrev = document.getElementById('gallery-prev-btn');
-      const gNext = document.getElementById('gallery-next-btn');
-
-      if (closeBtn) closeBtn.addEventListener('click', closeProductDetail);
-
-      if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showPrevProduct(); });
-      if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showNextProduct(); });
-
-      if (gPrev) gPrev.addEventListener('click', (e) => { e.stopPropagation(); showPrevGallery(); });
-      if (gNext) gNext.addEventListener('click', (e) => { e.stopPropagation(); showNextGallery(); });
-
-      if (overlay) {
-        overlay.addEventListener('click', (e) => {
-          if (e.target === overlay) closeProductDetail();
-        });
-      }
-
-      const detailImage = document.getElementById('detail-image');
-      const zoomOverlay = document.getElementById('image-zoom-overlay');
-      const zoomImage = document.getElementById('zoom-image');
-
-      if (detailImage && zoomOverlay && zoomImage) {
-        detailImage.addEventListener('click', () => {
-          if (!currentProduct || !currentProduct.imageUrl) return;
-          zoomImage.src = currentProduct.imageUrl;
-          zoomOverlay.style.display = 'flex';
-        });
-
-        zoomOverlay.addEventListener('click', () => {
-          zoomOverlay.style.display = 'none';
-        });
-      }
-
-      document.addEventListener('keydown', (e) => {
-        const overlayEl = document.getElementById('product-detail-overlay');
-        const isDetailOpen = overlayEl && overlayEl.style.display === 'flex';
-
-        if (e.key === 'Escape') {
-          closeProductDetail();
-          const zoomOverlayEl = document.getElementById('image-zoom-overlay');
-          if (zoomOverlayEl) zoomOverlayEl.style.display = 'none';
-        }
-
-        if (isDetailOpen && e.key === 'ArrowRight') { e.preventDefault(); showNextProduct(); }
-        if (isDetailOpen && e.key === 'ArrowLeft')  { e.preventDefault(); showPrevProduct(); }
-      });
-
-      if (addBtn) {
-        addBtn.addEventListener('click', () => {
-          if (!currentProduct) return;
-
-          const detailSizeEl = document.getElementById('detail-size');
-          const detailQtyEl  = document.getElementById('detail-qty');
-          const colorEl = document.getElementById('detail-color');
-
-          const modelOrSize = detailSizeEl ? (detailSizeEl.value || 'A coordinar') : 'A coordinar';
-
-          const talleEl = document.getElementById('detail-talle');
-          const talleWrapEl = document.getElementById('detail-talle-wrap');
-          const talle = (talleWrapEl && talleWrapEl.style.display !== 'none' && talleEl && talleEl.options.length)
-            ? (talleEl.value || '')
-            : '';
-
-          const color = (colorEl && colorEl.options.length) ? (colorEl.value || '') : '';
-
-          let labelParts = [];
-          if (modelOrSize) labelParts.push(modelOrSize);
-          if (talle) labelParts.push(talle);
-          if (color) labelParts.push(color);
-
-          const sizeLabel = labelParts.join(' / ');
-
-          const qty = detailQtyEl ? Math.max(1, parseInt(detailQtyEl.value || '1', 10)) : 1;
-
-          addToCart(currentProduct.name, currentProduct.price, sizeLabel || 'A coordinar', qty);
-          closeProductDetail();
-        });
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      loadCart();
-      renderCart();
-      loadCategoryFromURL();
-
-      const filterSearch = document.getElementById('filter-search');
-      if (filterSearch) {
-        filterSearch.addEventListener('input', () => {
-          searchTerm = filterSearch.value.toLowerCase().trim();
-          applyFilters();
-        });
-      }
-
-      applyFilters();
-      setupProductDetailEvents();
-      updateGalleryArrows();
-    });
-document.querySelectorAll('.product-card').forEach(card => {
-  card.addEventListener('click', () => {
-
-    document.querySelectorAll('.product-card.is-selected')
-      .forEach(c => c.classList.remove('is-selected'));
-
-
-    card.classList.add('is-selected');
-  });
-});
-</script>
+  <script src="js/menu.js"></script>
+  <script src="js/catalogo.js"></script>
   
-  <script src="js/mejoras.js"></script>
 </body>
 </html>
